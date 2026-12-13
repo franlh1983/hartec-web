@@ -72,6 +72,16 @@ nav .cta:hover{color:#16181b;background:#ff7a47}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .gal figcaption{color:#fff;font-weight:600;font-size:15px;padding:10px 14px}
 
+
+/* planos */
+.planos{background:#023376;color:#fff}
+.planos p{color:#dce6f5}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:28px}
+.pl figure{margin:0;background:#fff;border-radius:6px;overflow:hidden}
+.pl img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
+.pl figcaption{background:#011f4a;color:#fff;font-weight:600;font-size:15px;padding:10px 14px}
+.pl a{display:block}
+
 /* cómo trabajamos */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0;margin-top:32px;counter-reset:s}
 .step{position:relative;padding:0 20px 0 0}
@@ -110,6 +120,7 @@ footer a:hover{color:#f3f4f5}
    <a href="#servicios">Servicios</a>
    <a href="#trabajos">Proyectos</a>
    <a href="#fotos">Fotos</a>
+   <a href="#planos">Planos</a>
    <a href="#como">Cómo trabajamos</a>
    <a href="#contacto" class="cta">Pide presupuesto</a>
   </nav>
@@ -152,6 +163,14 @@ footer a:hover{color:#f3f4f5}
   <h2>En planta</h2>
   <p>Fotos de nuestros trabajos en líneas de montaje.</p>
   <div class="gal" id="gal"></div>
+ </div>
+</section>
+
+<section class="band planos" id="planos">
+ <div class="in">
+  <h2>Diseñamos lo que montamos</h2>
+  <p>Cada trabajo empieza en la oficina técnica: planos de conjunto, despieces y vistas 3D hechos por nosotros. Pulsa un plano para verlo grande.</p>
+  <div class="pl" id="pl"></div>
  </div>
 </section>
 
@@ -223,6 +242,15 @@ const gal=[
  ['f-grupo-empuje.jpg','Grupo de empuje de transportador']
 ];
 document.getElementById('gal').innerHTML=gal.map(g=>`<figure><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
+
+const pl=[
+ ['plano-guiado.jpg','Guiado con rodillos para estación de comprobación'],
+ ['plano-estabilizadora.jpg','Estabilizadora de entrada a transportador'],
+ ['plano-soporte-empuje.jpg','Soporte de empuje con puntalino'],
+ ['plano-soporte-detector.jpg','Soporte de detector en transportador de skids'],
+ ['plano-rampa.jpg','Rampa de paso en chapa lagrimada']
+];
+document.getElementById('pl').innerHTML=pl.map(g=>`<figure><a href="${g[0]}" target="_blank" rel="noopener"><img src="${g[0]}" alt="Plano: ${g[1]}" loading="lazy"></a><figcaption>${g[1]}</figcaption></figure>`).join('');
 
 const steps=[
  ['Nos cuentas','Por teléfono o correo, con fotos o planos. Si hace falta, vamos a verlo.'],
